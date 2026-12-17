@@ -4,6 +4,7 @@ import "./globals.css"
 import { ThemeProvider } from "@/components/theme-provider"
 import { cn } from "@/lib/utils"
 import { UserProvider } from "@/components/user-provider"
+import Header from "@/components/Header"
 
 const inter = Inter({ subsets: ["latin"], variable: "--font-sans" })
 
@@ -30,7 +31,10 @@ export default function RootLayout({
     >
       <body>
         <ThemeProvider>
-          <UserProvider>{children}</UserProvider>
+          <UserProvider>
+            <Header />
+            {children}
+          </UserProvider>
         </ThemeProvider>
       </body>
     </html>
