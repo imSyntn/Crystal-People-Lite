@@ -16,9 +16,10 @@ import { zodResolver } from "@hookform/resolvers/zod"
 import { loginSchema } from "@/schema/auth.schema"
 import z from "zod"
 import { useRouter } from "next/navigation"
-import { useEffect } from "react"
+import { useEffect, useState } from "react"
 import { User } from "@/types"
 import { useUser } from "./providers/user-provider"
+import { Check, Copy, Eye, EyeOff } from "lucide-react"
 
 interface DataType {
   message: string
@@ -34,6 +35,19 @@ function getDashboardPath(user: User) {
   return user.role === "manager" ? "/manager" : `/employee/${user.id}`
 }
 
+const demoAccounts = [
+  {
+    role: "Manager",
+    email: "manager@crystal.test",
+    password: "Manager@123",
+  },
+  {
+    role: "Employee",
+    email: "rahul@crystal.test",
+    password: "Employee@123",
+  },
+]
+
 export function LoginForm({
   className,
   ...props
@@ -46,6 +60,14 @@ export function LoginForm({
   } = useForm({
     resolver: zodResolver(loginSchema),
   })
+  const [showDemo, setShowDemo] = useState(false)
+  const [copied, setCopied] = useState<string | null>(null)
+
+  const copyText = async (value: string, key: string) => {
+    await navigator.clipboard.writeText(value)
+    setCopied(key)
+    setTimeout(() => setCopied(null), 1500)
+  }
   const router = useRouter()
   const { user, setUser } = useUser()
 
@@ -141,6 +163,65 @@ export function LoginForm({
               {errors?.root && (
                 <p className="text-destructive">{errors?.root?.message}</p>
               )}
+              <Field>
+                <Button
+                  type="button"
+                  variant="outline"
+                  size="sm"
+                  className="h-8 w-full text-xs"
+                  onClick={() => setShowDemo(!showDemo)}
+                >
+                  {showDemo ? (
+                    <EyeOff className="size-3.5" />
+                  ) : (
+                    <Eye className="size-3.5" />
+                  )}
+                  {showDemo ? "Hide demo credentials" : "Show demo credentials"}
+                </Button>
+
+                {showDemo && (
+                  <div className="space-y-2 rounded-md border p-3">
+                    {demoAccounts.map((account) => (
+                      <div key={account.role} className="space-y-1.5">
+                        <p className="text-xs font-semibold">{account.role}</p>
+
+                        {(["email", "password"] as const).map((field) => {
+                          const value = account[field]
+                          const key = `${account.role}-${field}`
+
+                          return (
+                            <div
+                              key={field}
+                              className="flex items-center justify-between gap-2 rounded bg-muted/60 px-2 py-1.5"
+                            >
+                              <div className="min-w-0">
+                                <p className="text-[10px] text-muted-foreground capitalize">
+                                  {field}
+                                </p>
+                                <p className="truncate text-xs">{value}</p>
+                              </div>
+
+                              <Button
+                                type="button"
+                                size="icon"
+                                variant="ghost"
+                                className="size-6 shrink-0"
+                                onClick={() => copyText(value, key)}
+                              >
+                                {copied === key ? (
+                                  <Check className="size-3" />
+                                ) : (
+                                  <Copy className="size-3" />
+                                )}
+                              </Button>
+                            </div>
+                          )
+                        })}
+                      </div>
+                    ))}
+                  </div>
+                )}
+              </Field>
               <Field>
                 <Button type="submit" disabled={isSubmitting}>
                   Login
