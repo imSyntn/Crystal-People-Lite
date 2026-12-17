@@ -8,7 +8,7 @@ export default async function Page({ params }: { params: { id: string } }) {
   if (!session) redirect(`/employee/${id}`)
 
   return (
-    <div className="mx-auto w-full max-w-3xl space-y-6 p-6">
+    <div className="mx-auto w-full max-w-3xl space-y-6 px-4 py-6 sm:px-6">
       <div className="space-y-1">
         <h1 className="text-2xl font-semibold tracking-tight">
           Add Performance Review

@@ -44,9 +44,9 @@ export default async function RootLayout({
       <body>
         <ThemeProvider>
           <UserProvider initialUser={initialUser}>
-            <Header />
-            <div className="flex min-h-svh w-full items-center justify-center">
-              {children}
+            <div className="flex min-h-svh flex-col">
+              <Header />
+              <main className="flex flex-1 flex-col">{children}</main>
             </div>
           </UserProvider>
         </ThemeProvider>

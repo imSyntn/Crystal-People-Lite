@@ -18,8 +18,11 @@ const ProfileCard = ({ employee }: { employee: EmployeeReviewesData }) => {
   return (
     <Card>
       <CardHeader>
-        <div className="flex flex-wrap justify-between">
-          <CardTitle>{employee.name}</CardTitle>
+        <div className="flex flex-wrap items-center justify-between gap-4">
+          <div className="space-y-1">
+            <CardTitle>{employee.name}</CardTitle>
+            <CardDescription>Employee Details</CardDescription>
+          </div>
 
           {user?.role == "manager" && (
             <Button
@@ -29,34 +32,33 @@ const ProfileCard = ({ employee }: { employee: EmployeeReviewesData }) => {
             </Button>
           )}
         </div>
-        <CardDescription>Employee Details</CardDescription>
       </CardHeader>
 
       <CardContent className="space-y-4">
         <div className="grid gap-4 sm:grid-cols-2">
-          <div>
+          <div className="space-y-1">
             <p className="text-sm text-muted-foreground">Employee ID</p>
             <p className="text-sm font-medium">{employee.id}</p>
           </div>
 
-          <div>
+          <div className="space-y-1">
             <p className="text-sm text-muted-foreground">Email</p>
             <p className="text-sm font-medium">{employee.email}</p>
           </div>
 
-          <div>
+          <div className="space-y-1">
             <p className="text-sm text-muted-foreground">Department</p>
             <p className="text-sm font-medium">{employee.department}</p>
           </div>
 
-          <div>
+          <div className="space-y-1">
             <p className="text-sm text-muted-foreground">Role</p>
             <Badge variant="secondary" className="capitalize">
               {employee.role}
             </Badge>
           </div>
 
-          <div>
+          <div className="space-y-1">
             <p className="text-sm text-muted-foreground">Joined On</p>
             <p className="text-sm font-medium">
               {new Date(employee.created_at).toLocaleDateString("en-IN", {

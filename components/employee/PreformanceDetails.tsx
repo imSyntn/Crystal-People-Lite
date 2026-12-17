@@ -4,6 +4,7 @@ import { Badge } from "@/components/ui/badge"
 import { Separator } from "@/components/ui/separator"
 import PreformanceSummary from "./PreformanceSummary"
 import { EmployeeReviewesData } from "@/types"
+import ReactMarkdown from "react-markdown"
 
 const PreformanceDetails = ({
   employee,
@@ -26,12 +27,15 @@ const PreformanceDetails = ({
       day: "numeric",
       month: "short",
       year: "numeric",
+      hour: "2-digit",
+      minute: "2-digit",
+      hour12: true,
     })
 
   return (
     <Card>
       <CardHeader>
-        <div className="flex items-center justify-between">
+        <div className="flex flex-wrap items-center justify-between gap-4">
           <CardTitle>Performance Reviews</CardTitle>
           <PreformanceSummary review={reviews} />
         </div>
@@ -48,7 +52,7 @@ const PreformanceDetails = ({
           <div className="space-y-6">
             {reviews.map((review, index) => (
               <div key={review.id} className="space-y-4">
-                <div className="flex items-center justify-between">
+                <div className="flex items-center justify-between gap-4">
                   <div>
                     <h3 className="font-medium">
                       {formatMonth(review.review_month)}
@@ -84,9 +88,9 @@ const PreformanceDetails = ({
 
                 <div className="space-y-1">
                   <p className="text-sm font-medium">Comment</p>
-                  <p className="text-sm text-muted-foreground">
-                    {review.comment}
-                  </p>
+                  <div className="prose prose-sm dark:prose-invert max-w-none rounded-xl bg-accent p-4 text-sm text-muted-foreground">
+                    <ReactMarkdown>{review.comment}</ReactMarkdown>
+                  </div>
                 </div>
 
                 {index !== reviews.length - 1 && <Separator />}

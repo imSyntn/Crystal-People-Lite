@@ -19,11 +19,11 @@ const EmployeeTable = ({ data }: { data: Employee[] }) => {
     <Table>
       <TableHeader>
         <TableRow>
-          <TableHead>Name</TableHead>
-          <TableHead>Email</TableHead>
-          <TableHead>Department</TableHead>
-          <TableHead>Role</TableHead>
-          <TableHead className="text-right">Action</TableHead>
+          <TableHead className="px-4">Name</TableHead>
+          <TableHead className="px-4">Email</TableHead>
+          <TableHead className="px-4">Department</TableHead>
+          <TableHead className="px-4">Role</TableHead>
+          <TableHead className="px-4 text-right">Action</TableHead>
         </TableRow>
       </TableHeader>
 
@@ -32,31 +32,29 @@ const EmployeeTable = ({ data }: { data: Employee[] }) => {
           <TableRow>
             <TableCell
               colSpan={5}
-              className="h-24 text-center text-muted-foreground"
+              className="h-24 px-4 text-center text-muted-foreground"
             >
               No data available
             </TableCell>
           </TableRow>
         ) : (
           data.map((employee) => (
-            <TableRow
-              key={employee.id}
-              className="cursor-pointer"
-              onClick={() => router.push(`/employee/${employee.id}`)}
-            >
-              <TableCell className="font-medium">{employee.name}</TableCell>
+            <TableRow key={employee.id}>
+              <TableCell className="px-4 font-medium">
+                {employee.name}
+              </TableCell>
 
-              <TableCell className="text-muted-foreground">
+              <TableCell className="px-4 text-muted-foreground">
                 {employee.email}
               </TableCell>
 
-              <TableCell>{employee.department}</TableCell>
+              <TableCell className="px-4">{employee.department}</TableCell>
 
-              <TableCell>
+              <TableCell className="px-4">
                 <Badge variant="secondary">{employee.role}</Badge>
               </TableCell>
 
-              <TableCell className="text-right">
+              <TableCell className="px-4 text-right">
                 <Button
                   variant="outline"
                   size="sm"

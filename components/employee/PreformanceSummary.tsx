@@ -54,7 +54,7 @@ const PerformanceSummary = ({ review }: { review: Review[] }) => {
       <DialogTrigger asChild>
         <Button
           size="sm"
-          variant="outline"
+          variant="ai"
           disabled={!review.length}
           onClick={generatePerformanceSummary}
         >
@@ -76,7 +76,7 @@ const PerformanceSummary = ({ review }: { review: Review[] }) => {
 
         <div className="-mx-4 no-scrollbar max-h-[50vh] overflow-y-auto px-4">
           {aiLoading ? (
-            <div className="flex justify-center">
+            <div className="flex justify-center py-6">
               <Loader2 className="animate-spin" />
             </div>
           ) : (

@@ -18,7 +18,7 @@ import {
 } from "@/components/ui/select"
 import { reviewSchema } from "@/schema/review.schema"
 import { Loader2, Sparkle } from "lucide-react"
-import { useState } from "react"
+import { useRef, useState } from "react"
 
 const ratings = [
   { name: "outputQuality", label: "Output Quality" },
@@ -44,6 +44,7 @@ export default function ReviewForm({ employeeId }: ReviewFormProps) {
       comment: "",
     },
   })
+  const monthInputRef = useRef<HTMLInputElement>(null)
 
   const {
     register,
@@ -142,7 +143,13 @@ export default function ReviewForm({ employeeId }: ReviewFormProps) {
               id="reviewMonth"
               disabled={aiLoading}
               type="month"
+              onClick={() => monthInputRef.current?.showPicker()}
               {...register("reviewMonth")}
+
+              ref={(e) => {
+                register("reviewMonth").ref(e)
+                monthInputRef.current = e
+              }}
             />
             {errors.reviewMonth && (
               <p className="text-sm text-destructive">
@@ -166,7 +173,7 @@ export default function ReviewForm({ employeeId }: ReviewFormProps) {
                     })
                   }
                 >
-                  <SelectTrigger>
+                  <SelectTrigger className="w-full">
                     <SelectValue placeholder="Select rating" />
                   </SelectTrigger>
 
@@ -189,23 +196,23 @@ export default function ReviewForm({ employeeId }: ReviewFormProps) {
           </div>
 
           <div className="space-y-2">
-            <div className="flex justify-between">
+            <div className="flex items-center justify-between gap-2">
               <Label htmlFor="comment">Manager Comments</Label>
               <Button
                 type="button"
-                variant="outline"
+                variant="ai"
                 size="sm"
                 onClick={generateComment}
                 disabled={aiLoading}
               >
                 {aiLoading ? (
                   <>
-                    <Loader2 className="mr-2 h-4 w-4 animate-spin" />
+                    <Loader2 className="animate-spin" />
                     Generating...
                   </>
                 ) : (
                   <>
-                    <Sparkle className="mr-2 h-4 w-4" />
+                    <Sparkle />
                     {userCommented ? "Update review" : "Generate comment"}
                   </>
                 )}
