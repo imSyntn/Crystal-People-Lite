@@ -18,7 +18,7 @@ import z from "zod"
 import { useRouter } from "next/navigation"
 import { useEffect } from "react"
 import { User } from "@/types"
-import { useUser } from "./user-provider"
+import { useUser } from "./providers/user-provider"
 
 interface DataType {
   message: string

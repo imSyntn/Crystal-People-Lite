@@ -23,3 +23,7 @@ export interface Review {
   comment: string
   created_at: string
 }
+
+export interface EmployeeReviewesData extends Employee {
+  reviews: Review[]
+}

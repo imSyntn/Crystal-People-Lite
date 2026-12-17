@@ -2,7 +2,7 @@
 
 import { useRouter } from "next/navigation"
 import { Button } from "./ui/button"
-import { useUser } from "./user-provider"
+import { useUser } from "./providers/user-provider"
 import Link from "next/link"
 
 const Header = () => {

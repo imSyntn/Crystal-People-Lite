@@ -39,19 +39,19 @@ export async function POST(request: NextRequest) {
                         
                 Return plain text using exactly these headings:
                         
-                overallSummary:
+                Overall summary:
                 Write a concise overview of the employee's performance across all reviews.
                         
-                performanceTrends:
+                Performance trends:
                 Explain how output quality, attendance and teamwork have changed over time.
                         
-                strengths:
+                Strengths:
                 - Identify consistent strengths based on ratings and comments.
                         
-                areasForImprovement:
+                Areas for improvement:
                 - Identify areas that need improvement.
                         
-                recommendations:
+                Recommendations:
                 - Give practical recommendations for future improvement.
                         
                 Be professional, fair and constructive.

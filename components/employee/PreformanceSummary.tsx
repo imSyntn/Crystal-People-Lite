@@ -12,6 +12,7 @@ import {
 } from "@/components/ui/dialog"
 import { Loader2, Sparkle } from "lucide-react"
 import { Button } from "../ui/button"
+import ReactMarkdown from "react-markdown"
 
 const PerformanceSummary = ({ review }: { review: Review[] }) => {
   const [aiLoading, setAiLoading] = useState(false)
@@ -79,7 +80,9 @@ const PerformanceSummary = ({ review }: { review: Review[] }) => {
               <Loader2 className="animate-spin" />
             </div>
           ) : (
-            <div dangerouslySetInnerHTML={{ __html: data }} />
+            <div className="prose prose-sm dark:prose-invert max-w-none">
+              <ReactMarkdown>{data}</ReactMarkdown>
+            </div>
           )}
         </div>
 

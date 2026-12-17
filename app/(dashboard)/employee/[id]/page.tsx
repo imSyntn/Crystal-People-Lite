@@ -1,4 +1,4 @@
-import EmployeeDetails from "@/components/EmployeeDetails"
+import EmployeeDetails from "@/components/employee/EmployeeDetails"
 
 export default async function Page({
   params,
