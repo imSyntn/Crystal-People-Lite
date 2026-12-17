@@ -12,6 +12,7 @@ const key = new TextEncoder().encode(secret)
 
 export type SessionPayload = {
   userId: string
+  name: string
   email: string
   role: "manager" | "employee"
 }
@@ -56,6 +57,7 @@ export async function getSession(): Promise<SessionPayload | null> {
 
     return {
       userId: payload.userId,
+      name: typeof payload.name === "string" ? payload.name : payload.email,
       email: payload.email,
       role: payload.role as SessionPayload["role"],
     }

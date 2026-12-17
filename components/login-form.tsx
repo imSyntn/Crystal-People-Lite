@@ -16,7 +16,8 @@ import { zodResolver } from "@hookform/resolvers/zod"
 import { loginSchema } from "@/schema/auth.schema"
 import z from "zod"
 import { useRouter } from "next/navigation"
-import { User } from "@/types/user"
+import { useEffect } from "react"
+import { User } from "@/types"
 import { useUser } from "./user-provider"
 
 interface DataType {
@@ -27,6 +28,10 @@ interface DataType {
     password?: string[]
     root?: string[]
   }
+}
+
+function getDashboardPath(user: User) {
+  return user.role === "manager" ? "/manager" : `/employee/${user.id}`
 }
 
 export function LoginForm({
@@ -42,7 +47,13 @@ export function LoginForm({
     resolver: zodResolver(loginSchema),
   })
   const router = useRouter()
-  const { setUser } = useUser()
+  const { user, setUser } = useUser()
+
+  useEffect(() => {
+    if (user) {
+      router.replace(getDashboardPath(user))
+    }
+  }, [user, router])
 
   const submitHandler = async (e: z.infer<typeof loginSchema>) => {
     try {
@@ -84,7 +95,7 @@ export function LoginForm({
 
       if (result.user) {
         setUser(result.user)
-        router.push(`/${result.user.role}`)
+        router.push(getDashboardPath(result.user))
       }
     } catch (error: any) {
       setError("root", {

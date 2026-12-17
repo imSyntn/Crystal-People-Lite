@@ -1,7 +1,7 @@
 "use client"
 
-import { User } from "@/types/user"
-import React, { createContext, useContext, useState } from "react"
+import { User } from "@/types"
+import React, { createContext, useContext, useEffect, useState } from "react"
 
 interface ContextType {
   user: User | null
@@ -10,8 +10,18 @@ interface ContextType {
 
 const UserContext = createContext<ContextType | null>(null)
 
-export const UserProvider = ({ children }: { children: React.ReactNode }) => {
-  const [user, setUser] = useState<User | null>(null)
+export const UserProvider = ({
+  children,
+  initialUser = null,
+}: {
+  children: React.ReactNode
+  initialUser?: User | null
+}) => {
+  const [user, setUser] = useState<User | null>(initialUser)
+
+  useEffect(() => {
+    setUser(initialUser)
+  }, [initialUser])
 
   return (
     <UserContext.Provider value={{ user, setUser }}>

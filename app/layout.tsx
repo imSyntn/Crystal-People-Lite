@@ -5,6 +5,8 @@ import { ThemeProvider } from "@/components/theme-provider"
 import { cn } from "@/lib/utils"
 import { UserProvider } from "@/components/user-provider"
 import Header from "@/components/Header"
+import { getSession } from "@/lib/session"
+import { User } from "@/types"
 
 const inter = Inter({ subsets: ["latin"], variable: "--font-sans" })
 
@@ -13,11 +15,21 @@ const fontMono = Geist_Mono({
   variable: "--font-mono",
 })
 
-export default function RootLayout({
+export default async function RootLayout({
   children,
 }: Readonly<{
   children: React.ReactNode
 }>) {
+  const session = await getSession()
+  const initialUser: User | null = session
+    ? {
+        id: session.userId,
+        name: session.name,
+        email: session.email,
+        role: session.role,
+      }
+    : null
+
   return (
     <html
       lang="en"
@@ -31,9 +43,11 @@ export default function RootLayout({
     >
       <body>
         <ThemeProvider>
-          <UserProvider>
+          <UserProvider initialUser={initialUser}>
             <Header />
-            {children}
+            <div className="flex min-h-svh w-full items-center justify-center">
+              {children}
+            </div>
           </UserProvider>
         </ThemeProvider>
       </body>

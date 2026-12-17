@@ -1,10 +1,11 @@
-import { requireRole } from "@/lib/auth"
-import { redirect } from "next/navigation"
+import EmployeeDetails from "@/components/EmployeeDetails"
 
-export default async function Page({ params }: { params: { id: string } }) {
-  const session = await requireRole("manager")
-  if (!session) redirect("/employee")
-
+export default async function Page({
+  params,
+}: {
+  params: Promise<{ id: string }>
+}) {
   const { id } = await params
-  return <div>Employee: {id}</div>
+
+  return <EmployeeDetails employeeId={id} />
 }

@@ -62,6 +62,7 @@ export async function POST(request: NextRequest) {
 
     await createSession({
       userId: employee.id,
+      name: employee.name,
       email: employee.email,
       role: employee.role,
     })
